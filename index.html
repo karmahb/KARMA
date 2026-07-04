@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karma Healthy Bar - Sucursales</title>
+    <style>
+        /* ESTILOS GENERALES*/
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            background-image: url('fondo-karma.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Animación de carga */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: #ffffff; 
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .logo-animate { 
+            width: 50%; 
+            max-width: 700px;
+            height: auto;
+            animation: pulse 1s infinite; 
+        }
+
+        @keyframes pulse { 
+            0% { transform: scale(0.95); opacity: 0.8; } 
+            50% { transform: scale(1.05); opacity: 1; } 
+            100% { transform: scale(0.95); opacity: 0.8; } 
+        }
+
+        /* DISEÑO MÓVIL */
+        #main-content {
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            text-align: center; 
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 { 
+            font-size: 1.8rem;
+            margin-bottom: 30px; 
+            color: #2c3e50; 
+        }
+
+        .sucursales-container {
+            display: flex; 
+            flex-direction: column; /* Apilado uno sobre otro en celulares */
+            align-items: center; 
+            gap: 20px; /* Espacio entre tarjetas */
+            width: 100%;
+        }
+
+        .card {
+            width: 100%; /* Toma todo el ancho disponible */
+            max-width: 320px; /* Pero no se hace más grande que esto */
+            padding: 25px; 
+            border: none;
+            border-radius: 15px; 
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #444;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: block; 
+            padding: 12px 20px;
+            background-color: #597C9F; /* COLOR AZUL BOTONES*/
+            color: white; 
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover { background-color: #496e75; }
+
+        /* DISEÑO TABLETS */
+        @media (min-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            
+            .sucursales-container { 
+                flex-direction: row; /* Pone las tarjetas lado a lado */
+                justify-content: center;
+                gap: 30px; 
+            }
+
+            .card {
+                width: 45%; /* Cada tarjeta toma casi la mitad del ancho */
+                max-width: 300px;
+            }
+        }
+
+        /*DISEÑO LAPTOP/DESKTOP */
+        @media (min-width: 1024px) {
+            h1 { font-size: 2.5rem; margin-bottom: 50px; }
+            
+            .sucursales-container { 
+                gap: 50px; /* Más espacio para respirar en monitores grandes */
+            }
+
+            .card {
+                width: 350px; 
+                padding: 40px;
+            }
+            
+            .card:hover { 
+                transform: translateY(-5px); /* Efecto de flotar al pasar el mouse */
+                box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animación inicial -->
+    <div id="loader">
+        <!-- Reemplaza con el enlace de la imagen de tu logo -->
+        <img src="logo-karma.jpg" alt="Karma Logo" class="logo-animate">
+    </div>
+
+    <!-- Contenido principal -->
+    <main id="main-content">
+        <h1>Selecciona tu Sucursal <br>Favorita</h1>
+        <div class="sucursales-container">
+            
+            <!-- Sucursal Cuauhtémoc -->
+            <div class="card">
+                <h2>Sucursal Cuauhtémoc </h2>
+                <p>📍 
+                    <a href="https://maps.app.goo.gl/vFrbUqbtsTEV7pJQA" target="_blank" style="text-decoration: underline; color: blue;">
+                        Av. Cuauhtémoc 1290-1
+                    </a>
+                </p>
+                <a href="MENU_KARMA_CUAUTEMOC.pdf" class="btn">Ver Menú Cuauhtémoc</a>
+            </div>
+            
+            <!-- Sucursal 2 -->
+            <div class="card">
+                <h2>Sucursal Lomas</h2>
+                <p>📍 
+                    <a href="https://maps.app.goo.gl/nG78QULJWdJ5snPi7" target="_blank" style="text-decoration: underline; color: blue;">
+                        Boulevard Antonio Rocha Cordero 720
+                    </a>
+                </p>
+                <a href="MENU_KARMA_LOMAS.pdf" class="btn">Ver Menú Lomas</a>
+            </div>
+            
+        </div>
+    </main>
+
+    <script>
+        // JavaScript para controlar la transición del loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            
+            // Oculta la pantalla de carga después de 2.5 segundos
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 2500); 
+        });
+    </script>
+</body>
+</html>
